@@ -32,6 +32,16 @@ Double-click **`run_locally.bat`**. This is the recommended way to open the app,
 > - It checks if Python is available. If not, it will automatically attempt to install Python for you via the Windows Package Manager (`winget`).
 > - If Python cannot be installed, it will automatically fall back to the built-in PowerShell server (`server.ps1`), requiring zero installation on your part.
 
+### Dual Database Mode (⚡ LIVE Mode vs 🔮 Deep Dive)
+
+The app includes a real-time database switcher in the top navigation bar:
+
+- **⚡ LIVE Mode** (`data/interpretations.csv` compiled from `data/interpretations.xlsx`): Optimized for fast, high-impact TikTok live readings and quick presenter breakdowns.
+- **🔮 Deep Dive Mode** (`data/interpretations_deep.csv` compiled from `data/interpretations_deep.xlsx`): Optimized for comprehensive, detailed multi-page client readings.
+
+**How to toggle database mode:**
+Click the **`⚡ LIVE Mode` / `🔮 Deep Dive`** button in the top navigation bar of `soul_matrix.html`. The app instantly switches database sources without requiring a browser refresh.
+
 ---
 
 ## Understanding the CSV structure

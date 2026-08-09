@@ -72,7 +72,7 @@ function calc(day, mon, yr) {
     ageVals[`age${startAge + 8.75}`] = ve4;
   });
 
-  return Object.assign({A,B,C,D,E,F,G,H,I,J,K,L,M,O,P,OP,Q,N,S,T,L2,L1,F2,G2,H2,I2,F1,G1,H1,I1,R,R1,R2,U1,U2,U3}, ageVals, {
+  return Object.assign({A,A1,A2,B,B1,B2,C,C1,D,D1,E,F,G,H,I,J,K,L,M,O,P,OP,Q,N,S,T,L2,L1,F2,G2,H2,I2,F1,G1,H1,I1,R,R1,R2,U1,U2,U3}, ageVals, {
     derived:{earth,sky,personalPurpose,paternalP,maternalP,socialPurpose,spiritualPurpose,chakras,chakraTotals}});
 }
 

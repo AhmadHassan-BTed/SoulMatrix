@@ -81,13 +81,29 @@ function exportClientPDF() {
   });
 
   const win = window.open('', '_blank');
+  if (!win) {
+    alert('Popup window was blocked by your browser. Please allow popups for this site to view and save your PDF report!');
+    return;
+  }
   win.document.write(`
     <!DOCTYPE html>
     <html>
     <head>
       <title>Destiny Matrix Report — ${name}</title>
+      <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Georgia&display=swap" rel="stylesheet">
       <style>
-        body { font-family: 'Georgia', serif; color: #2D3748; line-height: 1.6; padding: 40px; }
+        html, body {
+          height: auto !important;
+          min-height: 100vh !important;
+          overflow-y: auto !important;
+          overflow-x: hidden !important;
+          margin: 0;
+          padding: 30px;
+          background: #FFFFFF;
+          color: #2D3748;
+          font-family: 'Georgia', serif;
+          line-height: 1.6;
+        }
         h1, h2, h3 { font-family: 'Cinzel', serif; color: #4A5568; }
         .header { text-align: center; border-bottom: 2px solid #E2E8F0; padding-bottom: 20px; margin-bottom: 30px; }
         .greeting { background: #FAF5FF; border-left: 4px solid #9F7AEA; padding: 20px; margin: 20px 0; font-style: italic; }
