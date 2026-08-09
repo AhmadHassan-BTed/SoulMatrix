@@ -32,15 +32,21 @@ Double-click **`run_locally.bat`**. This is the recommended way to open the app,
 > - It checks if Python is available. If not, it will automatically attempt to install Python for you via the Windows Package Manager (`winget`).
 > - If Python cannot be installed, it will automatically fall back to the built-in PowerShell server (`server.ps1`), requiring zero installation on your part.
 
-### Dual Database Mode (⚡ LIVE Mode vs 🔮 Deep Dive)
+## 🚀 QUICK START & FEATURES GUIDE
 
-The app includes a real-time database switcher in the top navigation bar:
+### 📄 How to Generate & Save Client PDF Reports
+1. Enter your client's name and Date of Birth in the top bar and click **CALCULATE**.
+2. Click the **`📄 Export Soul Book (PDF)`** button in the top navigation bar.
+3. A formatted window will open with the complete Soul Book report, including Chapter 1 (Matrix Chart Diagram), Chapter 2 (Core Coordinates Table), and Chapter 3 (7-Chakra Health Map).
+4. The browser's **Print / Save as PDF** dialog will pop up automatically.
+5. In the destination dropdown, select **`Save as PDF`** and click **Save**.
+   *(Note: If your browser blocks popups, click "Always allow popups" in Chrome's address bar, or click the gold `🖨️ Print / Save as PDF` button at the top of the report).*
 
-- **⚡ LIVE Mode** (`data/interpretations.csv` compiled from `data/interpretations.xlsx`): Optimized for fast, high-impact TikTok live readings and quick presenter breakdowns.
-- **🔮 Deep Dive Mode** (`data/interpretations_deep.csv` compiled from `data/interpretations_deep.xlsx`): Optimized for comprehensive, detailed multi-page client readings.
-
-**How to toggle database mode:**
-Click the **`⚡ LIVE Mode` / `🔮 Deep Dive`** button in the top navigation bar of `soul_matrix.html`. The app instantly switches database sources without requiring a browser refresh.
+### ⚡ How to Switch Between LIVE Mode and Deep Dive Mode
+1. Click the **`⚡ LIVE Mode` / `🔮 Deep Dive`** toggle button in the top navigation bar.
+2. **`⚡ LIVE Mode`**: Uses `data/interpretations.xlsx` / `data/interpretations.csv` for concise, fast-paced readings during TikTok live streams.
+3. **`🔮 Deep Dive Mode`**: Uses `data/interpretations_deep.xlsx` / `data/interpretations_deep.csv` for in-depth client readings.
+4. Both databases are pre-bundled in the release zip. Whenever you edit either spreadsheet in Excel, double-click **`run_update.bat`** to compile both databases automatically.
 
 ---
 
