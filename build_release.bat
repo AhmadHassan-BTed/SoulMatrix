@@ -6,7 +6,7 @@ echo   Soul Blueprint Matrix - Release Build Launcher
 echo ===================================================
 echo.
 
-set "VERSION=1.2.0"
+set "VERSION=1.3.0"
 set "PYTHON_CMD="
 
 :detect_python

@@ -15,7 +15,7 @@ PROJECT_ROOT = os.path.dirname(SCRIPT_DIR)
 DATA_DIR = os.path.join(PROJECT_ROOT, "data")
 TOOLS_DIR = os.path.join(PROJECT_ROOT, "tools")
 
-VERSION = "1.2.0"
+VERSION = "1.3.0"
 
 
 def compile_database():
