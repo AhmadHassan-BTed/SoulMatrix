@@ -72,7 +72,31 @@ function calc(day, mon, yr) {
     ageVals[`age${startAge + 8.75}`] = ve4;
   });
 
-  return Object.assign({A,A1,A2,B,B1,B2,C,C1,D,D1,E,F,G,H,I,J,K,L,M,O,P,OP,Q,N,S,T,L2,L1,F2,G2,H2,I2,F1,G1,H1,I1,R,R1,R2,U1,U2,U3}, ageVals, {
+  const derivedVals = {
+    EARTH: earth,
+    SKY: sky,
+    PERSONAL_PURPOSE: personalPurpose,
+    PATERNAL_LINE: paternalP,
+    MATERNAL_LINE: maternalP,
+    SOCIAL_PURPOSE: socialPurpose,
+    SPIRITUAL_PURPOSE: spiritualPurpose,
+    PLANETARY_MISSION: red(personalPurpose + socialPurpose),
+
+    CK_TOTAL: chakraTotals.emotional,
+    CK_TOTAL_PHYSICAL: chakraTotals.physical,
+    CK_TOTAL_ENERGY: chakraTotals.energy,
+    CK_TOTAL_EMOTIONAL: chakraTotals.emotional,
+  };
+
+  chakras.forEach((c, idx) => {
+    const cNum = 7 - idx;
+    derivedVals[`CK_${cNum}`] = c.emotional;
+    derivedVals[`CK_${cNum}_PHYSICAL`] = c.physical;
+    derivedVals[`CK_${cNum}_ENERGY`] = c.energy;
+    derivedVals[`CK_${cNum}_EMOTIONAL`] = c.emotional;
+  });
+
+  return Object.assign({A,A1,A2,B,B1,B2,C,C1,D,D1,E,F,G,H,I,J,K,L,M,O,P,OP,Q,N,S,T,L2,L1,F2,G2,H2,I2,F1,G1,H1,I1,R,R1,R2,U1,U2,U3}, ageVals, derivedVals, {
     derived:{earth,sky,personalPurpose,paternalP,maternalP,socialPurpose,spiritualPurpose,chakras,chakraTotals}});
 }
 

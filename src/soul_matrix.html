@@ -1288,14 +1288,14 @@ footer {
 <!-- Derived calculations -->
 <div id="derived">
   <div class="dv-col">
-    <h4>Purpose <span class="dv-note">Formula</span></h4>
-    <div class="dv-row"><span>Earth line <em>A+C</em></span><b id="dv-earth">–</b></div>
-    <div class="dv-row"><span>Sky line <em>B+D</em></span><b id="dv-sky">–</b></div>
-    <div class="dv-row hl"><span>Personal Purpose</span><b id="dv-personal">–</b></div>
-    <div class="dv-row"><span>Male Lines <em>F+H</em></span><b id="dv-pat">–</b></div>
-    <div class="dv-row"><span>Female Lines <em>G+I</em></span><b id="dv-mat">–</b></div>
-    <div class="dv-row hl"><span>Social Purpose</span><b id="dv-social">–</b></div>
-    <div class="dv-row hl2"><span>Spiritual Purpose</span><b id="dv-spirit">–</b></div>
+    <h4>Purpose <span class="dv-note">Click to read</span></h4>
+    <div class="dv-row" style="cursor:pointer" onclick="openPanel('EARTH')"><span>Earth line <em>A+C</em></span><b id="dv-earth">–</b></div>
+    <div class="dv-row" style="cursor:pointer" onclick="openPanel('SKY')"><span>Sky line <em>B+D</em></span><b id="dv-sky">–</b></div>
+    <div class="dv-row hl" style="cursor:pointer" onclick="openPanel('PERSONAL_PURPOSE')"><span>Personal Purpose</span><b id="dv-personal">–</b></div>
+    <div class="dv-row" style="cursor:pointer" onclick="openPanel('PATERNAL_LINE')"><span>Male Lines <em>F+H</em></span><b id="dv-pat">–</b></div>
+    <div class="dv-row" style="cursor:pointer" onclick="openPanel('MATERNAL_LINE')"><span>Female Lines <em>G+I</em></span><b id="dv-mat">–</b></div>
+    <div class="dv-row hl" style="cursor:pointer" onclick="openPanel('SOCIAL_PURPOSE')"><span>Social Purpose</span><b id="dv-social">–</b></div>
+    <div class="dv-row hl2" style="cursor:pointer" onclick="openPanel('SPIRITUAL_PURPOSE')"><span>Spiritual Purpose</span><b id="dv-spirit">–</b></div>
   </div>
   <div class="dv-col" style="min-width:180px; flex:0.6;">
     <h4>Soul Potentials <span class="dv-note">Click to read</span></h4>
@@ -1314,11 +1314,18 @@ footer {
     <div id="fc-rows"></div>
   </div>
   <div class="dv-col dv-wide">
-    <h4>Chakra Map <span class="dv-note">Physical = horizontal · Energy = vertical · Emotional = sum</span></h4>
+    <h4>Chakra Map <span class="dv-note">Click any chakra level or total to read</span></h4>
     <table id="dv-chakra-tbl">
       <thead><tr><th>Chakra</th><th>Physical</th><th>Energy</th><th>Emotional</th></tr></thead>
       <tbody></tbody>
-      <tfoot><tr><td>Common Energy Zone</td><td id="ck-tp">–</td><td id="ck-te">–</td><td id="ck-tm">–</td></tr></tfoot>
+      <tfoot>
+        <tr>
+          <td style="cursor:pointer;" onclick="openPanel('CK_TOTAL')">Common Energy Zone</td>
+          <td id="ck-tp" style="cursor:pointer;" onclick="openPanel('CK_TOTAL_PHYSICAL')">–</td>
+          <td id="ck-te" style="cursor:pointer;" onclick="openPanel('CK_TOTAL_ENERGY')">–</td>
+          <td id="ck-tm" style="cursor:pointer; font-weight:bold;" onclick="openPanel('CK_TOTAL_EMOTIONAL')">–</td>
+        </tr>
+      </tfoot>
     </table>
   </div>
   <div class="dv-col dv-wide" id="dv-programs-col" style="display: none;">

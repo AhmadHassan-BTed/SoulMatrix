@@ -350,6 +350,28 @@
 }
 #dv-chakra-tbl tfoot td:first-child { color: rgba(92,222,200,.7); font-family: Raleway, sans-serif; font-size: 10px; }
 
+/* Interactive Hover Glows for Purpose & Chakra Elements */
+.dv-row[style*="cursor:pointer"], .dv-row[onclick] {
+  transition: background 0.15s ease, padding-left 0.15s ease, border-color 0.15s ease;
+  border-radius: 4px;
+}
+.dv-row[style*="cursor:pointer"]:hover, .dv-row[onclick]:hover {
+  background: rgba(212,175,110,0.12);
+  padding-left: 4px;
+}
+#dv-chakra-tbl tr.ck-row:hover {
+  background: rgba(176,136,240,0.12);
+}
+#dv-chakra-tbl td[onclick] {
+  transition: color 0.15s ease, text-shadow 0.15s ease, background 0.15s ease;
+  border-radius: 4px;
+}
+#dv-chakra-tbl td[onclick]:hover {
+  color: var(--goldb) !important;
+  text-shadow: 0 0 8px rgba(255,217,125,0.6);
+  background: rgba(212,175,110,0.15);
+}
+
 /* ─── SIDE PANEL ─────────────────────────────────────────── */
 #panel {
   position: fixed;

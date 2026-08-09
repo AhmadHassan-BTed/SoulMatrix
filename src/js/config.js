@@ -115,6 +115,57 @@ const POSITIONS = {
   U2: {name:'Higher Soul Potential 2',      formula:'C + D',                   zone:'Soul Potential', color:'#B088F0'},
   U3: {name:'Combined Soul Synthesis',      formula:'U1 + U2',                 zone:'Soul Potential', color:'#D4AAFF'},
 
+  // Purpose Panel Lines & Arcanas
+  EARTH: {name:'Earth Line / Physical Purpose', formula:'A + C', zone:'Purpose', color:'#5CDEC8'},
+  SKY: {name:'Sky Line / Spiritual Purpose', formula:'B + D', zone:'Purpose', color:'#B088F0'},
+  PERSONAL_PURPOSE: {name:'Personal Purpose (Ages 20–40)', formula:'Earth + Sky', zone:'Purpose', color:'#FFD97D'},
+  PATERNAL_LINE: {name:'Paternal Lines (Male Ancestry)', formula:'F + H', zone:'Purpose', color:'#D4CCFF'},
+  MATERNAL_LINE: {name:'Maternal Lines (Female Ancestry)', formula:'G + I', zone:'Purpose', color:'#D4CCFF'},
+  SOCIAL_PURPOSE: {name:'Social / Lineage Purpose (Ages 40–60)', formula:'Paternal + Maternal', zone:'Purpose', color:'#FFD97D'},
+  SPIRITUAL_PURPOSE: {name:'Spiritual Purpose (Ages 60+)', formula:'Personal + Social', zone:'Purpose', color:'#D4AAFF'},
+  PLANETARY_MISSION: {name:'Planetary Mission', formula:'Personal + Social (Reduced)', zone:'Purpose', color:'#FFD080'},
+
+  // 7-Chakra Health Map
+  CK_7: {name:'7. Sahasrara Chakra (Crown)', formula:'Top Node Balance', zone:'Crown Chakra', color:'#D4AAFF'},
+  CK_7_PHYSICAL: {name:'7. Sahasrara Physical Level', formula:'Physical Crown', zone:'Crown Chakra', color:'#D4AAFF'},
+  CK_7_ENERGY: {name:'7. Sahasrara Energy Level', formula:'Energy Crown', zone:'Crown Chakra', color:'#D4AAFF'},
+  CK_7_EMOTIONAL: {name:'7. Sahasrara Emotional Level', formula:'Emotional Crown', zone:'Crown Chakra', color:'#D4AAFF'},
+
+  CK_6: {name:'6. Ajna Chakra (Third Eye)', formula:'Third Eye Balance', zone:'Third Eye Chakra', color:'#A78BFA'},
+  CK_6_PHYSICAL: {name:'6. Ajna Physical Level', formula:'Physical Third Eye', zone:'Third Eye Chakra', color:'#A78BFA'},
+  CK_6_ENERGY: {name:'6. Ajna Energy Level', formula:'Energy Third Eye', zone:'Third Eye Chakra', color:'#A78BFA'},
+  CK_6_EMOTIONAL: {name:'6. Ajna Emotional Level', formula:'Emotional Third Eye', zone:'Third Eye Chakra', color:'#A78BFA'},
+
+  CK_5: {name:'5. Vishuddha Chakra (Throat)', formula:'Throat Balance', zone:'Throat Chakra', color:'#60A5FA'},
+  CK_5_PHYSICAL: {name:'5. Vishuddha Physical Level', formula:'Physical Throat', zone:'Throat Chakra', color:'#60A5FA'},
+  CK_5_ENERGY: {name:'5. Vishuddha Energy Level', formula:'Energy Throat', zone:'Throat Chakra', color:'#60A5FA'},
+  CK_5_EMOTIONAL: {name:'5. Vishuddha Emotional Level', formula:'Emotional Throat', zone:'Throat Chakra', color:'#60A5FA'},
+
+  CK_4: {name:'4. Anahata Chakra (Heart)', formula:'Heart Balance', zone:'Heart Chakra', color:'#34D399'},
+  CK_4_PHYSICAL: {name:'4. Anahata Physical Level', formula:'Physical Heart', zone:'Heart Chakra', color:'#34D399'},
+  CK_4_ENERGY: {name:'4. Anahata Energy Level', formula:'Energy Heart', zone:'Heart Chakra', color:'#34D399'},
+  CK_4_EMOTIONAL: {name:'4. Anahata Emotional Level', formula:'Emotional Heart', zone:'Heart Chakra', color:'#34D399'},
+
+  CK_3: {name:'3. Manipura Chakra (Solar Plexus)', formula:'Solar Plexus Balance', zone:'Solar Plexus Chakra', color:'#FBBF24'},
+  CK_3_PHYSICAL: {name:'3. Manipura Physical Level', formula:'Physical Solar Plexus', zone:'Solar Plexus Chakra', color:'#FBBF24'},
+  CK_3_ENERGY: {name:'3. Manipura Energy Level', formula:'Energy Solar Plexus', zone:'Solar Plexus Chakra', color:'#FBBF24'},
+  CK_3_EMOTIONAL: {name:'3. Manipura Emotional Level', formula:'Emotional Solar Plexus', zone:'Solar Plexus Chakra', color:'#FBBF24'},
+
+  CK_2: {name:'2. Svadhisthana Chakra (Sacral)', formula:'Sacral Balance', zone:'Sacral Chakra', color:'#F97316'},
+  CK_2_PHYSICAL: {name:'2. Svadhisthana Physical Level', formula:'Physical Sacral', zone:'Sacral Chakra', color:'#F97316'},
+  CK_2_ENERGY: {name:'2. Svadhisthana Energy Level', formula:'Energy Sacral', zone:'Sacral Chakra', color:'#F97316'},
+  CK_2_EMOTIONAL: {name:'2. Svadhisthana Emotional Level', formula:'Emotional Sacral', zone:'Sacral Chakra', color:'#F97316'},
+
+  CK_1: {name:'1. Muladhara Chakra (Root)', formula:'Root Balance', zone:'Root Chakra', color:'#EF4444'},
+  CK_1_PHYSICAL: {name:'1. Muladhara Physical Level', formula:'Physical Root', zone:'Root Chakra', color:'#EF4444'},
+  CK_1_ENERGY: {name:'1. Muladhara Energy Level', formula:'Energy Root', zone:'Root Chakra', color:'#EF4444'},
+  CK_1_EMOTIONAL: {name:'1. Muladhara Emotional Level', formula:'Emotional Root', zone:'Root Chakra', color:'#EF4444'},
+
+  CK_TOTAL: {name:'Chakra Common Energy Zone', formula:'Sum of All 7 Chakras', zone:'Chakra Totals', color:'#5CDEC8'},
+  CK_TOTAL_PHYSICAL: {name:'Chakra Total Physical Level', formula:'Physical Total', zone:'Chakra Totals', color:'#5CDEC8'},
+  CK_TOTAL_ENERGY: {name:'Chakra Total Energy Level', formula:'Energy Total', zone:'Chakra Totals', color:'#5CDEC8'},
+  CK_TOTAL_EMOTIONAL: {name:'Chakra Total Emotional Level', formula:'Emotional Total', zone:'Chakra Totals', color:'#5CDEC8'},
+
   FORECAST_CURRENT: {name:'Energy of the Period', formula:'Arcana of Current Age', zone:'forecast', color:'#A78BFA'},
   FORECAST_KEY: {name:'Event Line', formula:'Arcana of Second Age', zone:'forecast', color:'#A78BFA'},
   FORECAST_OUTCOME: {name:'Outcome of the Period', formula:'Current Energy + Key Energy', zone:'forecast', color:'#A78BFA'},

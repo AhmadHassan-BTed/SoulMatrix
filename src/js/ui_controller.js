@@ -206,9 +206,19 @@ function renderDerived(d) {
   set('dv-op', currentVals.OP || '–');
   const tb = document.querySelector('#dv-chakra-tbl tbody');
   if (tb) {
-    tb.innerHTML = d.chakras.map(c =>
-      `<tr><td class="ck-name">${c.name}<span>${c.zone}</span></td><td>${c.physical}</td><td>${c.energy}</td><td>${c.emotional}</td></tr>`
-    ).join('');
+    tb.innerHTML = d.chakras.map((c, i) => {
+      const cNum = 7 - i;
+      const keyPhysical = `CK_${cNum}_PHYSICAL`;
+      const keyEnergy = `CK_${cNum}_ENERGY`;
+      const keyEmotional = `CK_${cNum}_EMOTIONAL`;
+      const keyChakra = `CK_${cNum}`;
+      return `<tr class="ck-row" style="cursor:pointer;" onclick="selectNode('${keyChakra}')">
+        <td class="ck-name">${c.name}<span>${c.zone}</span></td>
+        <td style="cursor:pointer;" onclick="event.stopPropagation(); selectNode('${keyPhysical}')">${c.physical}</td>
+        <td style="cursor:pointer;" onclick="event.stopPropagation(); selectNode('${keyEnergy}')">${c.energy}</td>
+        <td style="cursor:pointer; font-weight:bold; color:var(--purple);" onclick="event.stopPropagation(); selectNode('${keyEmotional}')">${c.emotional}</td>
+      </tr>`;
+    }).join('');
   }
   set('ck-tp', d.chakraTotals.physical); set('ck-te', d.chakraTotals.energy); set('ck-tm', d.chakraTotals.emotional);
 }
