@@ -91,6 +91,7 @@ function exportClientPDF() {
     <head>
       <title>Destiny Matrix Report — ${name}</title>
       <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Georgia&display=swap" rel="stylesheet">
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
       <style>
         html, body {
           height: auto !important;
@@ -113,12 +114,15 @@ function exportClientPDF() {
         .page-break { page-break-before: always; }
         @media print {
           body { padding: 0; }
-          .no-print { display: none; }
+          .no-print { display: none !important; }
         }
       </style>
     </head>
     <body>
-      <button class="no-print" onclick="window.print()" style="padding:10px 22px; background:linear-gradient(135deg, #D4AF6E 0%, #A07830 100%); color:#06031C; border:none; border-radius:8px; cursor:pointer; font-weight:700; font-family:sans-serif; letter-spacing:0.06em; margin-bottom:24px; box-shadow:0 4px 14px rgba(212,175,110,0.35);">🖨️ Print / Save as PDF</button>
+      <div class="no-print" style="display:flex; gap:12px; margin-bottom:24px; align-items:center;">
+        <button onclick="downloadDirectPDF()" style="padding:10px 22px; background:linear-gradient(135deg, #10B981 0%, #047857 100%); color:#FFFFFF; border:none; border-radius:8px; cursor:pointer; font-weight:700; font-family:sans-serif; letter-spacing:0.06em; box-shadow:0 4px 14px rgba(16,185,129,0.35);">⬇ Download PDF File</button>
+        <button onclick="window.print()" style="padding:10px 22px; background:linear-gradient(135deg, #D4AF6E 0%, #A07830 100%); color:#06031C; border:none; border-radius:8px; cursor:pointer; font-weight:700; font-family:sans-serif; letter-spacing:0.06em; box-shadow:0 4px 14px rgba(212,175,110,0.35);">🖨️ Print / Save Dialog</button>
+      </div>
 
       <div class="header">
         <h1>THE MATRIX OF DESTINY</h1>
@@ -176,6 +180,24 @@ function exportClientPDF() {
       </table>
 
       <script>
+        function downloadDirectPDF() {
+          const opt = {
+            margin:       [10, 10, 10, 10],
+            filename:     '${name.replace(/[^a-z0-9]/gi, '_')}_Soul_Blueprint_Matrix.pdf',
+            image:        { type: 'jpeg', quality: 0.98 },
+            html2canvas:  { scale: 2, useCORS: true },
+            jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' }
+          };
+          const element = document.body.cloneNode(true);
+          const noPrints = element.querySelectorAll('.no-print');
+          noPrints.forEach(function(el) { el.remove(); });
+          if (typeof html2pdf !== 'undefined') {
+            html2pdf().set(opt).from(element).save();
+          } else {
+            window.print();
+          }
+        }
+
         window.addEventListener('load', function() {
           setTimeout(function() { window.print(); }, 400);
         });
