@@ -26,7 +26,7 @@ function getActivePrograms() {
 
   for (const posKey in db) {
     const pUpper = posKey.toUpperCase().trim();
-    const isGenericProgram = pUpper === 'PROGRAM' || pUpper === 'PROGRAMS' || pUpper === '*' || pUpper === 'ANY' || pUpper === 'ALL';
+    const isGenericProgram = pUpper === 'PROGRAM' || pUpper === 'PROGRAMS' || pUpper === '*' || pUpper === 'ANY' || pUpper === 'ALL' || pUpper === 'ANS' || pUpper === 'ANCESTRAL';
     const isSpecificTrio = posKey.includes('-');
 
     const progMod = db[posKey][targetModule];
@@ -41,6 +41,7 @@ function getActivePrograms() {
         if (targetNums.length !== 3) continue;
 
         const progName = secKey.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+        let matched = false;
 
         if (isSpecificTrio && !isGenericProgram) {
           const positions = posKey.split('-').map(p => p.trim());
@@ -49,6 +50,7 @@ function getActivePrograms() {
             if (v1 !== undefined && v2 !== undefined && v3 !== undefined) {
               const currentNums = [parseInt(v1, 10), parseInt(v2, 10), parseInt(v3, 10)];
               if (numbersEqual(targetNums, currentNums)) {
+                matched = true;
                 const matchId = `${progName}:${posKey}`;
                 if (!seenMatches.has(matchId)) {
                   seenMatches.add(matchId);
@@ -63,7 +65,9 @@ function getActivePrograms() {
               }
             }
           }
-        } else {
+        }
+
+        if (!matched) {
           // Universal Scanner: Scan all standard matrix triplets & node combinations
           for (const trip of MATRIX_TRIPLETS) {
             const v1 = vals[trip.nodes[0]], v2 = vals[trip.nodes[1]], v3 = vals[trip.nodes[2]];

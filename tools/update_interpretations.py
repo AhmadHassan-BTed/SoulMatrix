@@ -404,10 +404,14 @@ def main():
                         
                     p_val_str = str(p_val).strip() if p_val is not None else ""
                     p_mean_str = str(p_mean).strip() if p_mean is not None else ""
-                    is_age = p_val_str.upper().replace(' ', '').startswith('AGE')
-                    is_program = (not is_age) and ('-' in p_val_str or ',' in p_val_str or p_val_str.upper() == 'PROGRAM' or 'PROGRAM' in p_mean_str.upper())
+                    sec_val_str = str(sec_val).strip() if sec_val is not None else ""
+                    num_val_str = str(num_val).strip() if num_val is not None else ""
                     
-                    if is_program or is_age:
+                    is_age = p_val_str.upper().replace(' ', '').startswith('AGE')
+                    has_multi_num = ('-' in num_val_str or ',' in num_val_str or ' ' in num_val_str or '-' in p_val_str or ',' in p_val_str)
+                    is_program = (not is_age) and (has_multi_num or 'PROGRAM' in p_val_str.upper() or 'PROGRAM' in p_mean_str.upper() or 'PROGRAM' in sec_val_str.upper() or 'ANS' in p_val_str.upper())
+                    
+                    if is_program or is_age or has_multi_num:
                         if is_age:
                             try:
                                 num = int(float(num_val))
@@ -419,7 +423,7 @@ def main():
                             else:
                                 num_raw = str(num_val).strip() if num_val is not None else ""
                             
-                            # Normalize program numbers (e.g., "05-08-21" -> "5-8-21")
+                            # Normalize program numbers (e.g., "15-20-05" or "15-20-5" -> "15-20-5")
                             parts = re.split(r'[\s,-]+', num_raw)
                             norm_parts = []
                             for p in parts:
@@ -427,13 +431,18 @@ def main():
                                     norm_parts.append(str(int(p)))
                                 except ValueError:
                                     if p: norm_parts.append(p)
-                            num = '-'.join(norm_parts) if norm_parts else num_raw
+                                num = '-'.join(norm_parts) if norm_parts else num_raw
                     else:
                         try:
                             num = int(float(num_val))
                         except (ValueError, TypeError):
-                            invalid_rows.append((sheet_name, row_num, num_val, p_val))
-                            continue
+                            # Try to keep as string code if float conversion fails instead of dropping
+                            num_str_clean = str(num_val).strip()
+                            if num_str_clean:
+                                num = num_str_clean
+                            else:
+                                invalid_rows.append((sheet_name, row_num, num_val, p_val))
+                                continue
                         
                     pos, module, section = map_excel_to_csv_columns(p_val, p_mean, sec_val, is_compat=is_compat)
                     text_clean = str(text_val).strip()
