@@ -795,31 +795,14 @@ function renderActiveNode() {
   
   if (Object.keys(calculatedValues).length === 0) {
     headerEl.style.display = 'none';
-    tabsEl.style.display = 'none';
+    if (tabsEl) tabsEl.style.display = 'none';
     contentEl.innerHTML = '<div class="empty-state">No client data loaded. Run calculations on the main screen first.</div>';
     return;
   }
   
   if (!activePos) {
-    headerEl.style.display = 'none';
-    tabsEl.style.display = 'none';
-    
-    const allProgs = getActivePrograms();
-    if (allProgs.length > 0) {
-      let html = '<div class="sidebar-title" style="padding-left:0; font-size:14px; margin-bottom:15px; border-bottom:1px solid var(--border)"> Detected Active Programs </div>';
-      allProgs.forEach(prog => {
-        html += `
-          <div class="interp-card program-card" style="cursor: pointer; border-color: var(--gold); background: rgba(212,175,110,0.04);" onclick="selectProgram('${prog.positions}')">
-            <h3 style="color: var(--goldb); border-bottom-color: rgba(255,217,125,0.2); margin-bottom: 8px;">Program: ${prog.name} (${prog.locationLabel || prog.positions} · ${prog.code})</h3>
-            <p style="color: var(--lav); margin: 0; white-space: pre-wrap;">${prog.text}</p>
-          </div>
-        `;
-      });
-      contentEl.innerHTML = html;
-    } else {
-      contentEl.innerHTML = '<div class="empty-state">Select a node from the left sidebar to view detailed script interpretations.</div>';
-    }
-    return;
+    activePos = 'A';
+    highlightActiveNode();
   }
   
   const posInfo = POSITIONS[activePos];
@@ -831,79 +814,38 @@ function renderActiveNode() {
   document.getElementById('active-node-num').textContent = val;
   headerEl.style.display = 'flex';
   
-  tabsEl.innerHTML = '';
-  tabsEl.style.display = 'flex';
-  
-  const modules = getModules();
-  
-  if ((activePos.startsWith('age') || activePos.startsWith('FORECAST_')) && activeModId !== 'programs_all') {
-    activeModId = readingMode === 'compat' ? 'compat_forecast' : 'forecast';
-  } else if (activePos.startsWith('COMPAT_FORECAST_') && activeModId !== 'programs_all') {
-    activeModId = 'compat_forecast';
-  } else if (activeModId !== 'programs_all' && !modules.find(m => m.id === activeModId)) {
-    activeModId = modules[0]?.id || (readingMode === 'compat' ? 'compat_general' : 'core');
-  }
-  
-  modules.forEach(mod => {
-    const btn = document.createElement('button');
-    btn.className = 'tab-btn' + (mod.id === activeModId ? ' active' : '');
-    btn.textContent = mod.label;
-    btn.onclick = () => { activeModId = mod.id; renderActiveNode(); };
-    tabsEl.appendChild(btn);
-  });
-  
-  const allProgs = getActivePrograms();
-  const progBtn = document.createElement('button');
-  progBtn.className = 'tab-btn special-tab' + (activeModId === 'programs_all' ? ' active' : '');
-  progBtn.textContent = ` Programs (${allProgs.length})`;
-  progBtn.onclick = () => { activeModId = 'programs_all'; renderActiveNode(); };
-  tabsEl.appendChild(progBtn);
+  // Hide section tabs per Tracey's request (continuous tab-free reading flow)
+  if (tabsEl) tabsEl.style.display = 'none';
   
   contentEl.innerHTML = '';
   
-  if (activeModId === 'programs_all') {
-    if (allProgs.length === 0) {
-      contentEl.innerHTML = '<div class="empty-state">No active 3-number programs detected for this client matrix.</div>';
-      return;
-    }
-    
-    allProgs.forEach(prog => {
-      const card = document.createElement('div');
-      card.className = 'interp-card program-card';
-      
-      const title = document.createElement('h3');
-      title.textContent = `Program: ${prog.name} (${prog.positions} · ${prog.code})`;
-      card.appendChild(title);
-      
-      const p = document.createElement('p');
-      p.textContent = prog.text;
-      card.appendChild(p);
-      
-      contentEl.appendChild(card);
-    });
-    return;
-  }
-  
+  // 1. Render active 3-number programs matching this node
+  const allProgs = getActivePrograms();
   const nodeProgs = allProgs.filter(p => p.positions.split('-').includes(activePos));
   nodeProgs.forEach(prog => {
     const card = document.createElement('div');
     card.className = 'interp-card program-card';
+    card.style.borderColor = 'var(--gold)';
+    card.style.background = 'rgba(212,175,110,0.05)';
     
     const title = document.createElement('h3');
     title.textContent = `Active Program: ${prog.name} (${prog.positions} · ${prog.code})`;
+    title.style.color = 'var(--goldb)';
     card.appendChild(title);
     
     const p = document.createElement('p');
     p.textContent = prog.text;
     card.appendChild(p);
-    
     contentEl.appendChild(card);
   });
   
-  const mod = modules.find(m => m.id === activeModId);
-  if (mod) {
+  // 2. Iterate through all active modules and display populated sections
+  const modules = getModules();
+  let renderedCardCount = 0;
+  
+  modules.forEach(mod => {
     let targetPos = activePos;
-    let targetModId = activeModId;
+    let targetModId = mod.id;
     
     if (activePos.startsWith('age') || activePos.startsWith('FORECAST_')) {
       targetPos = 'FORECAST';
@@ -915,51 +857,55 @@ function renderActiveNode() {
 
     let energies = null;
     if (activePos.startsWith('age')) {
-      if (readingMode === 'compat') {
-        energies = getAgeForecastEnergiesCompat(activePos, calculatedValues);
-      } else {
-        energies = getAgeForecastEnergiesSingle(activePos, calculatedValues);
-      }
+      energies = readingMode === 'compat'
+        ? getAgeForecastEnergiesCompat(activePos, calculatedValues)
+        : getAgeForecastEnergiesSingle(activePos, calculatedValues);
     } else if (activePos.startsWith('FORECAST_')) {
       energies = [calculatedValues['FORECAST_CURRENT'], calculatedValues['FORECAST_KEY'], calculatedValues['FORECAST_OUTCOME']];
     } else if (activePos.startsWith('COMPAT_FORECAST_')) {
       energies = [calculatedValues['COMPAT_FORECAST_CURRENT'], calculatedValues['COMPAT_FORECAST_KEY'], calculatedValues['COMPAT_FORECAST_OUTCOME']];
     }
 
-    let hasContent = false;
     mod.sections.forEach(sec => {
       let sectionVal = parseInt(val);
       if (energies) {
-        if (sec.key === 'theme') {
-          sectionVal = energies[0];
-        } else if (sec.key === 'recommendations') {
-          sectionVal = energies[1];
-        } else if (sec.key === 'watch_out') {
-          sectionVal = energies[2];
-        }
+        if (sec.key === 'theme') sectionVal = energies[0];
+        else if (sec.key === 'recommendations') sectionVal = energies[1];
+        else if (sec.key === 'watch_out') sectionVal = energies[2];
       }
 
       const text = database[targetPos]?.[targetModId]?.[sec.key]?.[sectionVal] || null;
+      if (!text) return; // Skip empty sections to keep reading flow clean
       
       const card = document.createElement('div');
       card.className = 'interp-card';
       
       const title = document.createElement('h3');
-      title.textContent = energies ? `${sec.title} (Arcana ${sectionVal})` : sec.title;
+      const modPrefix = mod.label.trim();
+      title.textContent = energies
+        ? `${modPrefix} — ${sec.title} · Arcana ${sectionVal}`
+        : `${modPrefix} — ${sec.title}`;
       card.appendChild(title);
       
       const p = document.createElement('p');
-      if (text) {
-        p.textContent = text;
-        hasContent = true;
-      } else {
-        p.className = 'empty-state';
-        p.style.padding = '10px 0';
-        p.textContent = `No interpretation yet for ${posInfo?.name || activePos} · ${sec.title} · ${sectionVal}`;
-      }
+      p.style.whiteSpace = 'pre-wrap';
+      p.textContent = text;
       card.appendChild(p);
+      
       contentEl.appendChild(card);
+      renderedCardCount++;
     });
+  });
+  
+  if (renderedCardCount === 0 && nodeProgs.length === 0) {
+    const card = document.createElement('div');
+    card.className = 'interp-card';
+    const p = document.createElement('p');
+    p.className = 'empty-state';
+    p.style.padding = '15px';
+    p.textContent = `No interpretation entered yet for ${posInfo?.name || activePos} · Arcana ${val}. Add text in interpretations.csv to display here.`;
+    card.appendChild(p);
+    contentEl.appendChild(card);
   }
 }
 

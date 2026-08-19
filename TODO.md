@@ -90,3 +90,36 @@ This document tracks all completed work items and features for the **Soul Bluepr
 | **15** | **Interactive 7-Chakra Health Map Matrix** | ✅ Section 3 | [x] Completed |
 | **16** | **Purpose Timeline Breakdown** | ✅ Section 3 | [x] Completed |
 | **17** | **Ancestral Lineage & Parent-Child Scanner** | ✅ Section 3 | [x] Completed |
+
+---
+
+## 🆕 NEW (Pending Separate Billing / Quotation)
+
+The following 9 atomic work items represent new client requests extracted from Tracey's latest feedback. Each item is strictly scoped as a single atomic task for separate quotation:
+
+### Category A: Soul Potentials & Compatibility Alignment
+- [ ] **NEW-1A. Single Reading Soul Potentials Re-Keying**
+  - Re-key Single Reading Soul Potentials ($A+B, C+D, U1+U2$) from $U1, U2, U3$ to dedicated keys (`SP1`, `SP2`, `SP3`) in `config.js`, `calc_engine.js`, `ui_controller.js`, and `pdf_exporter.js`.
+- [ ] **NEW-1B. Compatibility Mode "Purpose of the Pair" Feature**
+  - Wire $U1, U2, U3$ in Compatibility mode to represent "Purpose of the Pair" (connecting the 21/20/7 CSV interpretation rows to compatibility derived panel and side panel readings).
+
+### Category B: Channel Node Nomenclature & Formula Refactoring
+- [ ] **NEW-2A. Node Letter & Title Migration (Point R → Point L)**
+  - Rename `Point R` to `Point L` ("Central Balance Point — Money & Relationship Gateway") on the SVG Matrix chart, metadata config, side panel, and PDF exporter.
+- [ ] **NEW-2B. Channel Calculation Formulas Adjustment**
+  - Refactor formula logic in `calc_engine.js` so $L = K + J$, $N = K + L$, and $M = J + L$ per Nika's textbook specification.
+- [ ] **NEW-2C. Database & CSV Position Key Migration**
+  - Update position key lookups in `db_sync.js` and CSV parsers for migrated Relationship/Money Channel nodes.
+
+### Category C: SVG Matrix Geometry & Node Layout
+- [ ] **NEW-3A. SVG Matrix Cross Geometry & Node Circle Drawing**
+  - Add missing 3rd circular node SVG elements (`<g class="ng">`) to the top-left, top-right, and bottom-left arms of the diagonal/personal square cross in `soul_matrix.html`.
+- [ ] **NEW-3B. Intermediate Cross Node Formula Integration**
+  - Define calculation formulas and metadata for the 3 new intermediate cross nodes in `calc_engine.js` & `config.js` so they display live computed Arcanas on hover and click.
+
+### Category D: Compatibility Mode Display & Reporting
+- [ ] **NEW-4A. Compatibility Mode Position Name Mapping & UI Switcher**
+  - Create `COMPAT_POSITIONS` dictionary (e.g. Point E = "The Centre", Point B = "Union Core", Point M = "Meeting Place") and update `ui_controller.js` & `script_board.html` to switch position titles dynamically when in Compatibility mode.
+- [ ] **NEW-4B. PDF Exporter Compatibility Report Label Integration**
+  - Update `pdf_exporter.js` to render couple-specific position titles in Chapter 2 when generating Compatibility PDF reports.
+

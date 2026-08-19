@@ -37,9 +37,13 @@ function calc(day, mon, yr) {
   const spiritualPurpose = red(personalPurpose+socialPurpose);
 
   const ckDef = [
-    ['Sahasrara','Crown',A,B],['Ajna','Third Eye',O,P],['Vishuddha','Throat',J,K],
-    ['Anahata','Heart',S,T],['Manipura','Solar Plexus',E,E],
-    ['Svadhisthana','Sacral',L,M],['Muladhara','Root',C,D]
+    ['Sahasrara','Crown',A,B],
+    ['Ajna','Third Eye',A2,B2],
+    ['Vishuddha','Throat',A1,B1],
+    ['Anahata','Heart',O,K],
+    ['Manipura','Solar Plexus',E,E],
+    ['Svadhisthana','Sacral',K,J],
+    ['Muladhara','Root',C,D]
   ];
   const chakras = ckDef.map(([name,zone,ph,en]) => ({name,zone,physical:ph,energy:en,emotional:red(ph+en)}));
   const sum = k => chakras.reduce((a,c) => a + c[k], 0);
@@ -225,9 +229,13 @@ function calcCompatibility(d1, m1, y1, d2, m2, y2) {
   const spiritualPurpose = red(personalPurpose+socialPurpose);
   
   const ckDef = [
-    ['Sahasrara','Crown',A,B],['Ajna','Third Eye',O,P],['Vishuddha','Throat',J,K],
-    ['Anahata','Heart',S,T],['Manipura','Solar Plexus',E,E],
-    ['Svadhisthana','Sacral',L,M],['Muladhara','Root',C,D]
+    ['Sahasrara','Crown',A,B],
+    ['Ajna','Third Eye',A2,B2],
+    ['Vishuddha','Throat',A1,B1],
+    ['Anahata','Heart',O,K],
+    ['Manipura','Solar Plexus',E,E],
+    ['Svadhisthana','Sacral',K,J],
+    ['Muladhara','Root',C,D]
   ];
   const chakras = ckDef.map(([name,zone,ph,en]) => ({name,zone,physical:ph,energy:en,emotional:red(ph+en)}));
   const sum = k => chakras.reduce((a,c) => a + c[k], 0);

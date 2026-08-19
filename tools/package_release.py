@@ -29,7 +29,10 @@ def compile_database():
         try:
             sys.path.insert(0, TOOLS_DIR)
             import update_interpretations
+            orig_argv = sys.argv
+            sys.argv = [sys.argv[0], '--batch']
             update_interpretations.main()
+            sys.argv = orig_argv
         except Exception as e:
             print(f"[WARNING] Database compilation encountered an issue: {e}")
             print("Proceeding with existing CSV database...")

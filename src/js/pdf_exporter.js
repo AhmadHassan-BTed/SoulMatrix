@@ -21,13 +21,13 @@ function exportClientPDF() {
   
   const db = (typeof INTERP !== 'undefined') ? INTERP : (typeof database !== 'undefined' ? database : {});
 
-  function getPositionReadingsHtml(posKey, numVal) {
+  function getPositionReadingsHtml(posKey, numVal, allowPrograms) {
     if (!db || !db[posKey] || !numVal || numVal === '–') return '';
     let html = '';
     const posData = db[posKey];
 
     for (const modId in posData) {
-      if (modId === 'programs' || modId === 'compat_programs') continue;
+      if (!allowPrograms && (modId === 'programs' || modId === 'compat_programs')) continue;
       const modData = posData[modId];
 
       for (const secKey in modData) {
@@ -54,10 +54,8 @@ function exportClientPDF() {
     { key:'C', label:'Point C (Material Task / Year)' },
     { key:'D', label:'Point D (Karmic Task / Social Purpose)' },
     { key:'E', label:'Point E (Soul Comfort Zone / Center)' },
-    { key:'M_N_D', label:'Karmic Tail Program (M - N - D)' },
+    { key:'M_N_D', label:'Karmic Tail Program (M – N – D)' },
     { key:'L', label:'Point L (Central Balance Point)' },
-    { key:'R', label:'Point R (Relationship Gateway Code)' },
-    { key:'R1', label:'Point R1 (Relationship Dynamics)' },
     { key:'R2', label:'Point R2 (Profession / Financial Success)' },
     { key:'M', label:'Point M (Ideal Partner / Meeting Place)' },
     { key:'N', label:'Point N (Suitable Niche / Profession)' },
@@ -83,7 +81,10 @@ function exportClientPDF() {
     let themeText = '';
 
     if (item.key === 'M_N_D') {
-      val = `${currentVals.M || 15} - ${currentVals.N || 20} - ${currentVals.D || 5}`;
+      const mVal = currentVals.M ?? '–';
+      const nVal = currentVals.N ?? '–';
+      const dVal = currentVals.D ?? '–';
+      val = `${mVal} – ${nVal} – ${dVal}`;
       nameText = 'Karmic Tail Program';
       themeText = 'Uncovering ancestral lessons, releasing karmic blocks';
     } else {
@@ -103,7 +104,14 @@ function exportClientPDF() {
     `;
 
     // Generate detailed interpretation readings if text exists in database
-    const readings = getPositionReadingsHtml(item.key, val);
+    let readings;
+    if (item.key === 'M_N_D') {
+      // Karmic Tail stored as 'M-N-D' in CSV with compound number key like '15-20-5'
+      const csvVal = `${currentVals.M ?? ''}-${currentVals.N ?? ''}-${currentVals.D ?? ''}`;
+      readings = getPositionReadingsHtml('M-N-D', csvVal, true);
+    } else {
+      readings = getPositionReadingsHtml(item.key, val);
+    }
     if (readings) {
       detailedReadingsHtml += `
         <div style="margin-top:24px; page-break-inside:avoid;">

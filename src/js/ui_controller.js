@@ -196,7 +196,7 @@ function renderDerived(d) {
   const set = (id, val) => { const e = document.getElementById(id); if (e) e.textContent = val; };
   set('dv-earth', d.earth); set('dv-sky', d.sky); set('dv-personal', d.personalPurpose);
   set('dv-pat', d.paternalP); set('dv-mat', d.maternalP); set('dv-social', d.socialPurpose);
-  set('dv-spirit', d.spiritualPurpose);
+  set('dv-spirit', d.spiritualPurpose); set('dv-planetary', currentVals.PLANETARY_MISSION || '–');
   // Soul Potentials U1/U2/U3 & Emotional Closeness O/P/OP (populated from currentVals)
   set('dv-u1', currentVals.U1 || '–');
   set('dv-u2', currentVals.U2 || '–');
@@ -212,11 +212,11 @@ function renderDerived(d) {
       const keyEnergy = `CK_${cNum}_ENERGY`;
       const keyEmotional = `CK_${cNum}_EMOTIONAL`;
       const keyChakra = `CK_${cNum}`;
-      return `<tr class="ck-row" style="cursor:pointer;" onclick="selectNode('${keyChakra}')">
+      return `<tr class="ck-row" style="cursor:pointer;" onclick="openPanel('${keyChakra}')">
         <td class="ck-name">${c.name}<span>${c.zone}</span></td>
-        <td style="cursor:pointer;" onclick="event.stopPropagation(); selectNode('${keyPhysical}')">${c.physical}</td>
-        <td style="cursor:pointer;" onclick="event.stopPropagation(); selectNode('${keyEnergy}')">${c.energy}</td>
-        <td style="cursor:pointer; font-weight:bold; color:var(--purple);" onclick="event.stopPropagation(); selectNode('${keyEmotional}')">${c.emotional}</td>
+        <td style="cursor:pointer;" onclick="event.stopPropagation(); openPanel('${keyPhysical}')">${c.physical}</td>
+        <td style="cursor:pointer;" onclick="event.stopPropagation(); openPanel('${keyEnergy}')">${c.energy}</td>
+        <td style="cursor:pointer; font-weight:bold; color:var(--purple);" onclick="event.stopPropagation(); openPanel('${keyEmotional}')">${c.emotional}</td>
       </tr>`;
     }).join('');
   }

@@ -88,7 +88,7 @@ def get_excel_file(data_dir):
             return path
             
     if os.path.isdir(data_dir):
-        xlsx_files = [os.path.join(data_dir, f) for f in os.listdir(data_dir) if f.endswith(".xlsx")]
+        xlsx_files = [os.path.join(data_dir, f) for f in os.listdir(data_dir) if f.endswith(".xlsx") and not f.startswith("~")]
         if xlsx_files:
             xlsx_files.sort(key=lambda x: os.path.getmtime(x), reverse=True)
             return xlsx_files[0]
@@ -102,7 +102,8 @@ def create_backup(csv_path, backup_dir):
         
     os.makedirs(backup_dir, exist_ok=True)
     timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-    backup_path = os.path.join(backup_dir, f"interpretations_backup_{timestamp}.csv")
+    base_name = os.path.splitext(os.path.basename(csv_path))[0]
+    backup_path = os.path.join(backup_dir, f"{base_name}_backup_{timestamp}.csv")
     
     try:
         shutil.copy2(csv_path, backup_path)
@@ -118,171 +119,94 @@ def map_excel_to_csv_columns(pos, pos_meaning, excel_section, is_compat=False):
     
     pos_upper = pos.upper().replace(' ', '')
     is_age = pos_upper.startswith('AGE')
-    
-    if pos_upper == 'FORECAST':
-        sec_lower = excel_section.lower().strip()
-        section = 'theme'
-        if 'watch' in sec_lower or 'trap' in sec_lower or 'risk' in sec_lower:
-            section = 'watch_out'
-        elif 'recommendation' in sec_lower or 'rec' in sec_lower or 'unlock' in sec_lower:
-            section = 'recommendations'
-        return 'FORECAST', 'forecast', section
-        
-    if pos_upper == 'COMPAT_FORECAST':
-        sec_lower = excel_section.lower().strip()
-        section = 'theme'
-        if 'watch' in sec_lower or 'trap' in sec_lower or 'risk' in sec_lower:
-            section = 'watch_out'
-        elif 'recommendation' in sec_lower or 'rec' in sec_lower or 'unlock' in sec_lower:
-            section = 'recommendations'
-        return 'COMPAT_FORECAST', 'compat_forecast', section
-
-    if is_age:
-        age_num_str = pos_upper[3:].replace(',', '.')
-        pos_clean = f"age{age_num_str}"
-        module = 'forecast'
-        sec_lower = excel_section.lower().strip()
-        if sec_lower in ['interpretation', '']:
-            section = 'yearly'
-        else:
-            section = sec_lower.replace(' ', '_').strip('_')
-            if not section:
-                section = 'yearly'
-        if is_compat:
-            module = f"compat_{module}"
-        return pos_clean, module, section
-
-    pos_upper = pos.upper()
-    is_program = '-' in pos or ',' in pos or pos_upper == 'PROGRAM' or 'PROGRAM' in str(pos_meaning).upper()
-    if is_program:
-        module = 'compat_programs' if is_compat else 'programs'
-        section = excel_section.lower().replace(' ', '_').strip('_')
-        if not section:
-            section = 'program_meaning'
-        # Clean position key for programs e.g. "L2 - L1 - L" -> "L2-L1-L"
-        clean_parts = [p.strip().upper() for p in re.split(r'[\s,-]+', pos) if p.strip()]
-        pos_clean = '-'.join(clean_parts) if clean_parts else pos_upper
-        return pos_clean, module, section
-
-    sec_lower = excel_section.lower().strip()
 
     if is_compat:
-        if 'general' in sec_lower or sec_lower in ['interpretation', '']:
-            return pos_upper, 'compat_general', 'meaning'
-        elif 'love' in sec_lower or 'relationship' in sec_lower:
-            return pos_upper, 'compat_love', 'meaning'
-        elif 'karma' in sec_lower:
-            return pos_upper, 'compat_karma', 'meaning'
-        elif 'finance' in sec_lower or 'money' in sec_lower or 'wealth' in sec_lower:
-            return pos_upper, 'compat_finance', 'meaning'
-        elif 'forecast' in sec_lower or 'yearly' in sec_lower:
-            return pos_upper, 'compat_forecast', 'yearly'
+        mod_lower = excel_section.lower()
+        if 'love' in mod_lower or 'attraction' in mod_lower or 'partner' in mod_lower:
+            module = 'compat_love'
+        elif 'karma' in mod_lower or 'past' in mod_lower:
+            module = 'compat_karma'
+        elif 'finance' in mod_lower or 'money' in mod_lower or 'niche' in mod_lower:
+            module = 'compat_finance'
+        elif 'forecast' in mod_lower or 'period' in mod_lower or 'event' in mod_lower:
+            module = 'compat_forecast'
         else:
-            module = 'compat_' + sec_lower.replace(' ', '_').strip('_')
-            if not module:
-                module = 'compat_general'
-            return pos_upper, module, 'meaning'
+            module = 'compat_general'
 
-    # Single DOB mapping
-    if sec_lower in ['interpretation', '']:
-        default_map = {
-            'B': ('core', 'meaning'),
-            'C': ('core', 'meaning'),
-            'D': ('core', 'meaning'),
-            'E': ('core', 'meaning'),
-            'F': ('core', 'meaning'),
-            'F2': ('core', 'meaning'),
-            'G': ('core', 'meaning'),
-            'G2': ('core', 'meaning'),
-            'H': ('core', 'meaning'),
-            'H1': ('core', 'meaning'),
-            'I': ('core', 'meaning'),
-            'I1': ('core', 'meaning'),
-            'J': ('core', 'meaning'),
-            'K': ('purpose', 'gifts'),
-            'L': ('relationships', 'lesson'),
-            'M': ('relationships', 'partner'),
-            'N': ('karma', 'karmic'),
-            'O': ('core', 'meaning'),
-            'P': ('core', 'meaning'),
-            'Q': ('core', 'meaning'),
-            'R': ('relationships', 'relationship_problems'),
-            'R1': ('relationships', 'nature_of_the_relationship'),
-            'R2': ('money', 'activation'),
-            'S': ('relationships', 'wound'),
-            'T': ('relationships', 'meaning'),
-        }
-        if pos_upper in default_map:
-            module, section = default_map[pos_upper]
+        sec_lower = excel_section.lower()
+        if 'theme' in sec_lower or 'current' in sec_lower or 'energy' in sec_lower:
+            section = 'theme'
+        elif 'recommend' in sec_lower or 'event' in sec_lower:
+            section = 'recommendations'
+        elif 'watch' in sec_lower or 'outcome' in sec_lower or 'block' in sec_lower:
+            section = 'watch_out'
         else:
-            module, section = 'core', 'meaning'
-        return pos_upper, module, section
+            section = 'meaning'
 
-    clean_sec = re.sub(r'[^a-z0-9\s]', ' ', sec_lower)
-    clean_sec = ' '.join(clean_sec.split())
-    
-    if pos_upper in ['R1', 'L', 'M', 'S']:
-        module = 'relationships'
-    elif pos_upper in ['R2']:
-        module = 'money'
-    elif pos_upper == 'N':
-        module = 'karma'
-    elif 'relationship' in clean_sec or 'love' in clean_sec:
-        module = 'relationships'
-    elif 'karma' in clean_sec:
-        module = 'karma'
-    elif 'money' in clean_sec or 'finance' in clean_sec or 'wealth' in clean_sec:
-        module = 'money'
-    elif 'purpose' in clean_sec:
-        module = 'purpose'
-    elif 'forecast' in clean_sec:
+        return pos, module, section
+
+    sec_clean = excel_section.lower().replace(' ', '_').replace('-', '_')
+
+    if is_age or pos_upper.startswith('FORECAST'):
         module = 'forecast'
-    else:
-        module = 'relationships' if pos_upper == 'R' else 'core'
-        
-    if any(w in clean_sec for w in ['problem', 'problems', 'wound', 'wounds', 'crisis', 'block', 'blocks', 'challenge', 'shadow']):
-        if module == 'relationships':
-            section = 'wound'
-        elif module == 'money':
-            section = 'block'
+        if 'theme' in sec_clean or 'current' in sec_clean or 'energy' in sec_clean:
+            section = 'theme'
+        elif 'recommend' in sec_clean or 'event' in sec_clean:
+            section = 'recommendations'
+        elif 'watch' in sec_clean or 'outcome' in sec_clean or 'block' in sec_clean:
+            section = 'watch_out'
         else:
-            section = 'shadow'
-    elif any(w in clean_sec for w in ['partner', 'partners', 'attract', 'attraction', 'dynamics']):
-        section = 'partner'
-    elif any(w in clean_sec for w in ['lesson', 'lessons']):
-        section = 'lesson'
-    elif any(w in clean_sec for w in ['money_flow', 'flow', 'income']):
-        section = 'money_flow'
-    elif any(w in clean_sec for w in ['activation', 'activate']):
-        section = 'activation'
-    elif any(w in clean_sec for w in ['positive', 'gift', 'gifts']):
-        section = 'positive' if module == 'core' else 'gifts'
-    elif any(w in clean_sec for w in ['meaning', 'general', 'interpretation', 'description']):
-        section = 'meaning'
+            section = 'theme'
+        return 'FORECAST', module, section
+
+    module = 'core'
+    section = 'meaning'
+
+    if 'program' in sec_clean or 'program' in pos_upper:
+        module = 'programs'
+        section = sec_clean
+        return pos, module, section
+
+    if sec_clean in ['meaning', 'positive', 'shadow', 'healing', 'shadow_lessons']:
+        module = 'core'
+        section = sec_clean
+    elif sec_clean in ['attraction', 'lesson', 'wound', 'partner']:
+        module = 'relationships'
+        section = sec_clean
+    elif sec_clean in ['karmic', 'past_life', 'resolution']:
+        module = 'karma'
+        section = sec_clean
+    elif sec_clean in ['money_flow', 'block', 'activation']:
+        module = 'money'
+        section = sec_clean
+    elif sec_clean in ['life_purpose', 'gifts', 'mission']:
+        module = 'purpose'
+        section = sec_clean
     else:
-        section_part = clean_sec
-        for kw in ['relationships', 'relationship', 'love', 'money', 'finance', 'karma', 'core', 'purpose', 'forecast']:
-            section_part = section_part.replace(kw, '').strip()
-        section = section_part.replace(' ', '_').strip('_')
-        if not section:
-            section = 'meaning' if module != 'relationships' else 'partner'
-            
+        if any(k in sec_clean for k in ['love', 'attract', 'relat', 'partner', 'wound']):
+            module = 'relationships'
+            section = 'lesson'
+        elif any(k in sec_clean for k in ['karm', 'past', 'resolut']):
+            module = 'karma'
+            section = 'karmic'
+        elif any(k in sec_clean for k in ['money', 'financ', 'flow', 'activat', 'block']):
+            module = 'money'
+            section = 'money_flow'
+        elif any(k in sec_clean for k in ['purpose', 'gift', 'missi']):
+            module = 'purpose'
+            section = 'life_purpose'
+        else:
+            module = 'core'
+            section = 'meaning'
+
     return pos_upper, module, section
 
 
-def main():
-    print("=" * 60)
-    print("      Soul Blueprint Matrix - Excel Database Sync Tool")
-    print("=" * 60)
-    
-    excel_file = get_excel_file(DATA_DIR)
-    if not excel_file:
-        print("[ERROR] Could not find any interpretations spreadsheet!")
-        print(f"Please place your Excel file (e.g. interpretations.xlsx) in the '{DATA_DIR}' folder.")
-        input("\nPress Enter to exit...")
-        sys.exit(1)
+def process_single_excel(excel_file, csv_filename):
+    if not os.path.isfile(excel_file):
+        return False
         
-    print(f"[INFO] Found Excel database: {excel_file}")
+    print(f"\n[INFO] Compiling Spreadsheet: {os.path.basename(excel_file)} -> {os.path.basename(csv_filename)}")
     
     loaded_sheets = {}
     if HAS_OPENPYXL:
@@ -293,11 +217,8 @@ def main():
                 loaded_sheets[sname] = list(ws.iter_rows(values_only=True))
             wb.close()
         except PermissionError:
-            print("\n[ERROR] Permission denied opening the Excel file.")
-            print("This usually happens if the file is currently open in Microsoft Excel.")
-            print("Please CLOSE the Excel file and run this tool again.")
-            input("\nPress Enter to exit...")
-            sys.exit(1)
+            print(f"\n[ERROR] Permission denied opening '{excel_file}'. Please CLOSE Excel.")
+            return False
         except Exception as e:
             print(f"[INFO] openpyxl load failed ({e}), falling back to built-in XLSX reader...")
             loaded_sheets = read_xlsx_fallback(excel_file)
@@ -306,9 +227,8 @@ def main():
         try:
             loaded_sheets = read_xlsx_fallback(excel_file)
         except Exception as e:
-            print(f"\n[ERROR] Failed to read Excel database: {e}")
-            input("\nPress Enter to exit...")
-            sys.exit(1)
+            print(f"\n[ERROR] Failed to read Excel database '{excel_file}': {e}")
+            return False
 
     sheet_names = list(loaded_sheets.keys())
     sheets_to_process = []
@@ -338,7 +258,6 @@ def main():
         'interpretation text': ['interpretation text', 'text', 'content', 'interpretation']
     }
     
-    csv_filename = os.path.join(DATA_DIR, "interpretations.csv")
     backup_path = create_backup(csv_filename, BACKUP_DIR)
     if backup_path:
         print(f"[OK] Pre-existing CSV backed up to: {backup_path}")
@@ -376,11 +295,9 @@ def main():
                                 found_idx = i
                                 break
                     if found_idx is None:
-                        print(f"[ERROR] Could not find the '{col_key}' column in Excel sheet '{sheet_name}'!")
-                        print(f"Spreadsheet columns must include headers like: Position, Section, Number, Interpretation Text.")
+                        print(f"[ERROR] Could not find '{col_key}' column in sheet '{sheet_name}'!")
                         print(f"Current columns found: {headers}")
-                        input("\nPress Enter to exit...")
-                        sys.exit(1)
+                        return False
                     col_indices[col_key] = found_idx
                     
                 pos_idx = col_indices['position']
@@ -423,7 +340,6 @@ def main():
                             else:
                                 num_raw = str(num_val).strip() if num_val is not None else ""
                             
-                            # Normalize program numbers (e.g., "15-20-05" or "15-20-5" -> "15-20-5")
                             parts = re.split(r'[\s,-]+', num_raw)
                             norm_parts = []
                             for p in parts:
@@ -431,12 +347,11 @@ def main():
                                     norm_parts.append(str(int(p)))
                                 except ValueError:
                                     if p: norm_parts.append(p)
-                                num = '-'.join(norm_parts) if norm_parts else num_raw
+                            num = '-'.join(norm_parts) if norm_parts else num_raw
                     else:
                         try:
                             num = int(float(num_val))
                         except (ValueError, TypeError):
-                            # Try to keep as string code if float conversion fails instead of dropping
                             num_str_clean = str(num_val).strip()
                             if num_str_clean:
                                 num = num_str_clean
@@ -453,36 +368,59 @@ def main():
                     
     except PermissionError:
         print(f"\n[ERROR] Permission denied: Could not write to '{csv_filename}'.")
-        print("Please close any applications (like text editors or Excel) that might have the file locked.")
-        input("\nPress Enter to exit...")
-        sys.exit(1)
+        return False
     except Exception as e:
-        print(f"\n[ERROR] Failed to write database: {e}")
+        print(f"\n[ERROR] Failed to write database '{csv_filename}': {e}")
+        return False
+        
+    print(f"[OK] Database updated: {os.path.basename(csv_filename)} ({mapped_count} rows imported)")
+    return True
+
+
+def main():
+    print("=" * 60)
+    print("      Soul Blueprint Matrix - Excel Database Sync Tool")
+    print("=" * 60)
+    
+    live_excel = get_excel_file(DATA_DIR)
+    if not live_excel:
+        print("[ERROR] Could not find any interpretations spreadsheet!")
+        print(f"Please place your Excel file (e.g. interpretations.xlsx) in the '{DATA_DIR}' folder.")
         input("\nPress Enter to exit...")
         sys.exit(1)
         
+    live_csv = os.path.join(DATA_DIR, "interpretations.csv")
+    process_single_excel(live_excel, live_csv)
+    
+    # Check for Deep Dive database spreadsheet (interpretations_deep.xlsx)
+    deep_excel_candidates = [
+        os.path.join(DATA_DIR, "interpretations_deep.xlsx"),
+        os.path.join(DATA_DIR, "Interpretations_deep.xlsx"),
+        os.path.join(DATA_DIR, "interpretations_Deep.xlsx"),
+    ]
+    deep_excel = None
+    for cand in deep_excel_candidates:
+        if os.path.isfile(cand):
+            deep_excel = cand
+            break
+            
+    deep_csv = os.path.join(DATA_DIR, "interpretations_deep.csv")
+    if deep_excel:
+        process_single_excel(deep_excel, deep_csv)
+    elif not os.path.isfile(deep_csv) and os.path.isfile(live_csv):
+        shutil.copy2(live_csv, deep_csv)
+        print(f"[INFO] Created baseline '{os.path.basename(deep_csv)}' from live CSV.")
+
     print("\n" + "=" * 60)
     print("                      SUCCESSFUL SYNC")
     print("=" * 60)
-    print(f"[OK] Database updated: {csv_filename}")
-    print(f"[OK] Total rows imported: {mapped_count}")
-    print(f"[OK] Empty rows skipped: {empty_count}")
-    
-    if active_positions:
-        print(f"[OK] Positions synced: {', '.join(sorted(list(active_positions)))}")
-        
-    if invalid_rows:
-        print(f"\n[WARNING] Skipped {len(invalid_rows)} rows due to invalid 'Number' values:")
-        for s_name, r_num, val, pos in invalid_rows[:5]:
-            print(f"  - Sheet '{s_name}', Row {r_num}: Number='{val}' (Position {pos})")
-        if len(invalid_rows) > 5:
-            print(f"  - ... and {len(invalid_rows) - 5} more rows.")
-            
-    print("\nWorkflow ready. You can now reload your Soul Blueprint Matrix in Chrome.")
+    print("Workflow ready. You can now reload your Soul Blueprint Matrix in Chrome.")
     print("=" * 60)
     
     if len(sys.argv) > 1 and sys.argv[1] == '--batch':
         pass
+    else:
+        input("\nPress Enter to exit...")
 
 
 if __name__ == "__main__":
