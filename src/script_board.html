@@ -499,40 +499,77 @@ function setConnected(connected) {
   }
 }
 
+function loadSyncedPayload() {
+  try {
+    const raw = localStorage.getItem('soul_matrix_sync_payload');
+    if (!raw) return false;
+    const msg = JSON.parse(raw);
+    if (!msg || !msg.calculatedValues) return false;
+    
+    setConnected(true);
+    client = msg.client || null;
+    calculatedValues = msg.calculatedValues || {};
+    database = msg.database || {};
+    discoveredModules = msg.discoveredModules || {};
+    readingMode = msg.readingMode || 'single';
+    if (msg.activePos) activePos = msg.activePos;
+    if (msg.dbMode) {
+      const modeEl = document.getElementById('db-mode-badge');
+      if (modeEl) modeEl.textContent = msg.dbMode === 'deep' ? '🔮 Deep Dive' : '⚡ LIVE';
+    }
+    
+    try { updateHeader(); } catch (err) {}
+    try { renderNodesList(); } catch (err) {}
+    try { renderActiveNode(); } catch (err) {}
+    return true;
+  } catch(err) {
+    return false;
+  }
+}
+
+loadSyncedPayload();
+
+window.addEventListener('storage', (e) => {
+  if (e.key === 'soul_matrix_sync_payload') {
+    loadSyncedPayload();
+  }
+});
+
 bc.postMessage({ type: 'request_sync' });
-setConnected(false);
 
 bc.onmessage = function(e) {
   const msg = e.data;
   if (msg.type === 'sync_data') {
     setConnected(true);
-    client = msg.client;
-    calculatedValues = msg.calculatedValues;
-    database = msg.database;
-    discoveredModules = msg.discoveredModules;
+    client = msg.client || null;
+    calculatedValues = msg.calculatedValues || {};
+    database = msg.database || {};
+    discoveredModules = msg.discoveredModules || {};
     readingMode = msg.readingMode || 'single';
     if (msg.dbMode) {
       const modeEl = document.getElementById('db-mode-badge');
       if (modeEl) modeEl.textContent = msg.dbMode === 'deep' ? '🔮 Deep Dive' : '⚡ LIVE';
     }
     
-    updateHeader();
-    renderNodesList();
-    renderActiveNode();
+    try { updateHeader(); } catch (err) { console.error('updateHeader err:', err); }
+    try { renderNodesList(); } catch (err) { console.error('renderNodesList err:', err); }
+    try { renderActiveNode(); } catch (err) { console.error('renderActiveNode err:', err); }
   } else if (msg.type === 'select_position') {
     setConnected(true);
     activePos = msg.pos;
     highlightActiveNode();
-    renderActiveNode();
+    try { renderActiveNode(); } catch (err) { console.error('renderActiveNode err:', err); }
   } else if (msg.type === 'select_program') {
     setConnected(true);
-    selectProgram(msg.positions);
+    try { selectProgram(msg.positions); } catch (err) { console.error('selectProgram err:', err); }
   }
 };
 
 setInterval(() => {
   if (document.getElementById('status-text').textContent === 'Disconnected') {
-    bc.postMessage({ type: 'request_sync' });
+    if (!loadSyncedPayload()) {
+      bc.postMessage({ type: 'request_sync' });
+    }
   }
 }, 3000);
 
@@ -579,7 +616,7 @@ function renderNodesList() {
     return;
   }
 
-  const allProgs = getActivePrograms();
+  const allProgs = (typeof getActivePrograms === 'function') ? getActivePrograms() : [];
   if (allProgs.length > 0) {
     const progSec = document.createElement('div');
     progSec.style.cssText = 'margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid rgba(212,175,110,0.15);';
@@ -612,12 +649,13 @@ function renderNodesList() {
   }
   
   // Separate main nodes from age nodes
-  const mainKeys = Object.keys(POSITIONS).filter(k => !k.startsWith('age'));
-  const ageKeys = Object.keys(POSITIONS).filter(k => k.startsWith('age'));
+  const masterPositions = (typeof POSITIONS !== 'undefined') ? POSITIONS : {};
+  const mainKeys = Object.keys(masterPositions).filter(k => !k.startsWith('age'));
+  const ageKeys = Object.keys(masterPositions).filter(k => k.startsWith('age'));
 
   // Render Main Nodes
   mainKeys.forEach(pos => {
-    const meta = POSITIONS[pos];
+    const meta = (typeof getPositionMeta === 'function') ? getPositionMeta(pos) : (masterPositions[pos] || { name: pos, formula: '', zone: '' });
     const val = calculatedValues[pos] ?? '–';
     
     const item = document.createElement('div');
@@ -627,7 +665,7 @@ function renderNodesList() {
     
     item.innerHTML = `
       <span class="node-code">${pos}</span>
-      <span class="node-name">${meta.name}</span>
+      <span class="node-name">${meta.name || pos}</span>
       <span class="node-num">${val}</span>
     `;
     listEl.appendChild(item);
@@ -669,7 +707,7 @@ function renderNodesList() {
     });
     
     sectorKeys.forEach(pos => {
-      const meta = POSITIONS[pos];
+      const meta = masterPositions[pos] || { name: pos, formula: '', zone: '' };
       const val = calculatedValues[pos] ?? '–';
       
       const item = document.createElement('div');
@@ -677,7 +715,7 @@ function renderNodesList() {
       item.dataset.pos = pos;
       item.onclick = () => selectNode(pos);
       
-      const rangeMatch = meta.name.match(/\(([^)]+)\)/);
+      const rangeMatch = meta.name ? meta.name.match(/\(([^)]+)\)/) : null;
       const rangeStr = rangeMatch ? rangeMatch[1] : pos;
       
       item.innerHTML = `

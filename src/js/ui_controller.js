@@ -197,7 +197,13 @@ function renderDerived(d) {
   set('dv-earth', d.earth); set('dv-sky', d.sky); set('dv-personal', d.personalPurpose);
   set('dv-pat', d.paternalP); set('dv-mat', d.maternalP); set('dv-social', d.socialPurpose);
   set('dv-spirit', d.spiritualPurpose); set('dv-planetary', currentVals.PLANETARY_MISSION || '–');
-  // Soul Potentials U1/U2/U3 & Emotional Closeness O/P/OP (populated from currentVals)
+  
+  const spTitleEl = document.getElementById('sp-title');
+  if (spTitleEl) {
+    spTitleEl.innerHTML = (readingMode === 'compat') ? 'Purpose of the Pair <span class="dv-note">Click to read</span>' : 'Soul Potentials <span class="dv-note">Click to read</span>';
+  }
+  
+  // Soul Potentials / Purpose of the Pair U1/U2/U3 & Emotional Closeness O/P/OP
   set('dv-u1', currentVals.U1 || '–');
   set('dv-u2', currentVals.U2 || '–');
   set('dv-u3', currentVals.U3 || '–');
@@ -307,11 +313,11 @@ function openPanel(pos, syncToBoard = true) {
   if (syncToBoard) {
     bc.postMessage({ type: 'select_position', pos: pos });
   }
-  const meta = POSITIONS[pos] || {name: pos, formula: '', zone: '', color: '#B088F0'};
+  const meta = (typeof getPositionMeta === 'function') ? getPositionMeta(pos) : (POSITIONS[pos] || {name: pos, formula: '', zone: '', color: '#B088F0'});
   const val  = currentVals[pos] ?? '–';
   const col  = meta.color || '#B088F0';
 
-  const titleText = POSITIONS[pos] ? `Position ${pos} — ${POSITIONS[pos].name}` : `Position ${pos}`;
+  const titleText = meta.name ? `Position ${pos} — ${meta.name}` : `Position ${pos}`;
   document.getElementById('panel-pos-label').textContent = `${pos}  ·  ${meta.zone.toUpperCase()}`;
   document.getElementById('panel-pos-label').style.color = col;
   document.getElementById('p-num').textContent = val;

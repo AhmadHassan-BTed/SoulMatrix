@@ -1,6 +1,26 @@
 # Changelog - Soul Blueprint Matrix (New Features Sync)
 
-## [August 7, 2026] - Vibrant Stream Aesthetics, Channel Icon Alignment & Repo Organization
+## [v1.3.0 - August 20, 2026] - Compatibility Mode Features, Point L Channel Migration, Script Board Sync & CSV Loader Hardening
+
+### 🚀 New Features & Enhancements (Implemented)
+- **Purpose of the Pair ($U1, U2, U3$) in Compatibility Mode**:
+  - Wired $U1$, $U2$, and $U3$ in Compatibility Mode to represent the couple's "Purpose of the Pair", populating derived values and linking to the 21/20/7 CSV interpretation rows from the `Compatibility` sheet.
+- **Point R → Point L Channel Migration & Formula Refactoring**:
+  - Renamed `Point R` to `Point L` ("Central Balance Point — Money & Relationship Gateway") on the SVG Matrix chart, metadata config, side panel, and PDF exporter.
+  - Refactored channel formulas: $L = red(K + J)$, $N = red(K + L)$ (Money Gateway Code / Profession), $M = red(J + L)$ (Ideal Partner / Relationship Gateway). Added CSV auto-mapping from legacy `R`, `R1`, `R2` keys to `L`, `M`, `N`.
+- **Dynamic Couple Position Titles in Compatibility Mode**:
+  - Created `COMPAT_POSITIONS` dictionary for couple-specific position titles (e.g. Point E = "The Centre", Point B = "Union Core", Point L = "Central Relationship & Financial Balance", $U1, U2, U3$ = "Purpose of the Pair").
+  - Dynamically updates side panel headers, card titles, Script Board node lists, and exported PDF report tables when in Compatibility Mode.
+
+### 🔌 Realtime Sync & Loader Stability Fixes
+- **Script Board Hybrid Sync (`localStorage` + `BroadcastChannel`)**:
+  - Combined `BroadcastChannel` with real-time `localStorage` payload synchronization. Script Board now loads client data instantly on load and syncs across all browser tabs without staying on "Disconnected".
+- **Multi-Path CSV Fetching & Abort Timeout**:
+  - Upgraded `loadCSV()` with a 2.5-second `AbortController` timeout and multi-path fallback (`../data/`, `data/`, `./data/`, `/data/`), falling back to cached local storage so readings never hang on "Loading CSV data".
+- **Build Release Script Directory Lock**:
+  - Fixed `build_release.bat` working directory pathing (`cd /d "%~dp0"`) so release packaging runs cleanly from any folder.
+
+---
 
 This update adds eye-catching high-impact chart visuals, exact Channel Icon (Heart ♥ and Dollar $) placement over their respective reading lines, repository structure cleanup, and build automation updates.
 

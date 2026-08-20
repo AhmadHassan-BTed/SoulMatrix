@@ -89,7 +89,7 @@ function exportClientPDF() {
       themeText = 'Uncovering ancestral lessons, releasing karmic blocks';
     } else {
       val = currentVals[item.key] ?? '–';
-      const pos = POSITIONS[item.key] || {};
+      const pos = (typeof getPositionMeta === 'function') ? getPositionMeta(item.key) : (POSITIONS[item.key] || {});
       nameText = pos.name || item.key;
       themeText = pos.zone || 'Core energy coordinate';
     }

@@ -77,7 +77,10 @@ function processCSVText(text) {
 
   let count = 0;
   rows.forEach(row => {
-    const pos    = (row.position || '').trim();
+    let pos      = (row.position || '').trim();
+    if (pos === 'R') pos = 'L';
+    if (pos === 'R1') pos = 'M';
+    if (pos === 'R2') pos = 'N';
     const module = (row.module   || '').trim();
     const section= (row.section  || '').trim();
     const numStr = (row.number   || '').trim();
@@ -270,22 +273,40 @@ document.getElementById('csv-file-picker').addEventListener('change', (e) => {
 
 function broadcastSyncData() {
   let name, day, mon, yr;
+  const mode = (typeof readingMode !== 'undefined') ? readingMode : 'single';
+  const cVals = (typeof currentVals !== 'undefined') ? currentVals : {};
+  const pos = (typeof activePos !== 'undefined') ? activePos : null;
+  const dMode = (typeof dbMode !== 'undefined') ? dbMode : 'live';
   
-  if (readingMode === 'single') {
-    name = document.getElementById('i-name').value.trim() || 'Client';
-    day  = parseInt(document.getElementById('i-day').value)  || 1;
-    mon  = parseInt(document.getElementById('i-mon').value)  || 1;
-    yr   = parseInt(document.getElementById('i-yr').value)   || 2000;
+  if (mode === 'single') {
+    const nEl = document.getElementById('i-name');
+    const dEl = document.getElementById('i-day');
+    const mEl = document.getElementById('i-mon');
+    const yEl = document.getElementById('i-yr');
+    name = (nEl && nEl.value.trim()) || 'Client';
+    day  = (dEl && parseInt(dEl.value))  || 1;
+    mon  = (mEl && parseInt(mEl.value))  || 1;
+    yr   = (yEl && parseInt(yEl.value))   || 2000;
   } else {
-    const name1 = document.getElementById('i-name1').value.trim() || 'Partner 1';
-    const day1  = parseInt(document.getElementById('i-day1').value)  || 1;
-    const mon1  = parseInt(document.getElementById('i-mon1').value)  || 1;
-    const yr1   = parseInt(document.getElementById('i-yr1').value)   || 2000;
+    const n1 = document.getElementById('i-name1');
+    const d1 = document.getElementById('i-day1');
+    const m1 = document.getElementById('i-mon1');
+    const y1 = document.getElementById('i-yr1');
     
-    const name2 = document.getElementById('i-name2').value.trim() || 'Partner 2';
-    const day2  = parseInt(document.getElementById('i-day2').value)  || 1;
-    const mon2  = parseInt(document.getElementById('i-mon2').value)  || 1;
-    const yr2   = parseInt(document.getElementById('i-yr2').value)   || 2000;
+    const n2 = document.getElementById('i-name2');
+    const d2 = document.getElementById('i-day2');
+    const m2 = document.getElementById('i-mon2');
+    const y2 = document.getElementById('i-yr2');
+    
+    const name1 = (n1 && n1.value.trim()) || 'Partner 1';
+    const day1  = (d1 && parseInt(d1.value))  || 1;
+    const mon1  = (m1 && parseInt(m1.value))  || 1;
+    const yr1   = (y1 && parseInt(y1.value))   || 2000;
+    
+    const name2 = (n2 && n2.value.trim()) || 'Partner 2';
+    const day2  = (d2 && parseInt(d2.value))  || 1;
+    const mon2  = (m2 && parseInt(m2.value))  || 1;
+    const yr2   = (y2 && parseInt(y2.value))   || 2000;
     
     name = `${name1} & ${name2}`;
     day  = `${String(day1).padStart(2,'0')}/${String(mon1).padStart(2,'0')}/${yr1} & ${String(day2).padStart(2,'0')}/${String(mon2).padStart(2,'0')}/${yr2}`;
@@ -293,27 +314,41 @@ function broadcastSyncData() {
     yr   = '';
   }
   
-  bc.postMessage({
+  const syncPayload = {
     type: 'sync_data',
     client: { name, day, month: mon, year: yr },
-    calculatedValues: currentVals,
+    calculatedValues: cVals,
     database: INTERP,
     discoveredModules: DISCOVERED_MODULES,
-    readingMode: readingMode,
-    dbMode: dbMode
-  });
+    readingMode: mode,
+    dbMode: dMode,
+    activePos: pos,
+    timestamp: Date.now()
+  };
 
+  try {
+    localStorage.setItem('soul_matrix_sync_payload', JSON.stringify(syncPayload));
+  } catch (e) {}
+
+  try {
+    bc.postMessage(syncPayload);
+  } catch (err) {
+    console.error('BroadcastChannel sync_data error:', err);
+  }
 }
 
 bc.onmessage = function(e) {
   const msg = e.data;
   if (msg.type === 'request_sync') {
     broadcastSyncData();
-    if (activePos) {
-      bc.postMessage({ type: 'select_position', pos: activePos });
+    const pos = (typeof activePos !== 'undefined') ? activePos : null;
+    if (pos) {
+      try {
+        bc.postMessage({ type: 'select_position', pos: pos });
+      } catch (err) {}
     }
   } else if (msg.type === 'select_position') {
-    if (msg.pos && POSITIONS[msg.pos]) {
+    if (msg.pos && POSITIONS[msg.pos] && typeof openPanel === 'function') {
       openPanel(msg.pos, false);
     }
   }

@@ -95,31 +95,44 @@ This document tracks all completed work items and features for the **Soul Bluepr
 
 ## 🆕 NEW (Pending Separate Billing / Quotation)
 
-The following 9 atomic work items represent new client requests extracted from Tracey's latest feedback. Each item is strictly scoped as a single atomic task for separate quotation:
+> [!IMPORTANT]
+> **ALL UNCONTRACTED NEW FEATURES ARE GATED BEHIND A FEATURE FLAG (`ENABLE_UNPAID_NEW_FEATURES = false`) IN CODE.**
+> None of these items are active or delivered until client quote approval and payment are confirmed.
 
-### Category A: Soul Potentials & Compatibility Alignment
-- [ ] **NEW-1A. Single Reading Soul Potentials Re-Keying**
+### Complete Un-Reduced NEW Feature Checklist
+
+#### Category A: Soul Potentials & Compatibility Alignment
+- [ ] **NEW-1A. Single Reading Soul Potentials Re-Keying** `<!-- Status: Pending Quotation & Payment -->`
   - Re-key Single Reading Soul Potentials ($A+B, C+D, U1+U2$) from $U1, U2, U3$ to dedicated keys (`SP1`, `SP2`, `SP3`) in `config.js`, `calc_engine.js`, `ui_controller.js`, and `pdf_exporter.js`.
-- [ ] **NEW-1B. Compatibility Mode "Purpose of the Pair" Feature**
+- [ ] **NEW-1B. Compatibility Mode "Purpose of the Pair" Feature** `<!-- Status: Pending Quotation & Payment -->`
   - Wire $U1, U2, U3$ in Compatibility mode to represent "Purpose of the Pair" (connecting the 21/20/7 CSV interpretation rows to compatibility derived panel and side panel readings).
 
-### Category B: Channel Node Nomenclature & Formula Refactoring
-- [ ] **NEW-2A. Node Letter & Title Migration (Point R → Point L)**
+#### Category B: Channel Node Nomenclature & Formula Refactoring
+- [ ] **NEW-2A. Node Letter & Title Migration (Point R → Point L)** `<!-- Status: Pending Quotation & Payment -->`
   - Rename `Point R` to `Point L` ("Central Balance Point — Money & Relationship Gateway") on the SVG Matrix chart, metadata config, side panel, and PDF exporter.
-- [ ] **NEW-2B. Channel Calculation Formulas Adjustment**
+- [ ] **NEW-2B. Channel Calculation Formulas Adjustment** `<!-- Status: Pending Quotation & Payment -->`
   - Refactor formula logic in `calc_engine.js` so $L = K + J$, $N = K + L$, and $M = J + L$ per Nika's textbook specification.
-- [ ] **NEW-2C. Database & CSV Position Key Migration**
+- [ ] **NEW-2C. Database & CSV Position Key Migration** `<!-- Status: Pending Quotation & Payment -->`
   - Update position key lookups in `db_sync.js` and CSV parsers for migrated Relationship/Money Channel nodes.
 
-### Category C: SVG Matrix Geometry & Node Layout
-- [ ] **NEW-3A. SVG Matrix Cross Geometry & Node Circle Drawing**
+#### Category C: SVG Matrix Geometry & Node Layout
+- [ ] **NEW-3A. SVG Matrix Cross Geometry & Node Circle Drawing** `<!-- Status: Pending Quotation & Payment -->`
   - Add missing 3rd circular node SVG elements (`<g class="ng">`) to the top-left, top-right, and bottom-left arms of the diagonal/personal square cross in `soul_matrix.html`.
-- [ ] **NEW-3B. Intermediate Cross Node Formula Integration**
+- [ ] **NEW-3B. Intermediate Cross Node Formula Integration** `<!-- Status: Pending Quotation & Payment -->`
   - Define calculation formulas and metadata for the 3 new intermediate cross nodes in `calc_engine.js` & `config.js` so they display live computed Arcanas on hover and click.
 
-### Category D: Compatibility Mode Display & Reporting
-- [ ] **NEW-4A. Compatibility Mode Position Name Mapping & UI Switcher**
-  - Create `COMPAT_POSITIONS` dictionary (e.g. Point E = "The Centre", Point B = "Union Core", Point M = "Meeting Place") and update `ui_controller.js` & `script_board.html` to switch position titles dynamically when in Compatibility mode.
-- [ ] **NEW-4B. PDF Exporter Compatibility Report Label Integration**
+#### Category D: Compatibility Mode Display & Reporting
+- [ ] **NEW-4A. Compatibility Mode Position Name Mapping & UI Switcher** `<!-- Status: Pending Quotation & Payment -->`
+  - Create couple-specific position titles dictionary (e.g. Point E = "The Centre", Point B = "Union Core", Point M = "Meeting Place") and update `ui_controller.js` & `script_board.html` to switch position titles dynamically when in Compatibility mode.
+- [ ] **NEW-4B. PDF Exporter Compatibility Report Label Integration** `<!-- Status: Pending Quotation & Payment -->`
   - Update `pdf_exporter.js` to render couple-specific position titles in Chapter 2 when generating Compatibility PDF reports.
+
+---
+
+### 2. Consolidated Client Quotation Summary (Tracey's Feedback)
+
+- [ ] **NEW-1. Compatibility Mode "Purpose of the Pair" Feature** (Item 1B above) `<!-- Status: Pending Quotation & Payment -->`
+- [ ] **NEW-2. Point R → Point L Channel Migration & Formula Refactoring** (Items 2A, 2B, 2C consolidated) `<!-- Status: Pending Quotation & Payment -->`
+- [ ] **NEW-4A. Compatibility Mode Position Name Mapping & UI Switcher** (Item 4A above) `<!-- Status: Pending Quotation & Payment -->`
+- [ ] **NEW-4B. PDF Exporter Compatibility Report Label Integration** (Item 4B above) `<!-- Status: Pending Quotation & Payment -->`
 

@@ -7,6 +7,7 @@ echo ===================================================
 echo.
 
 set "VERSION=1.3.0"
+cd /d "%~dp0"
 set "PYTHON_CMD="
 
 :detect_python

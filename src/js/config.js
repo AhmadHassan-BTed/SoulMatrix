@@ -98,12 +98,12 @@ const POSITIONS = {
   L2: {name:'Lineage Combined',             formula:'F + G + H + I',           zone:'Lineage',        color:'#D4CCFF'},
 
   // Channels
-  L:  {name:'Central Balance Point',        formula:'K + J',                   zone:'Money & Love',   color:'#FFD97D'},
-  M:  {name:'Ideal Partner / Meeting Place',formula:'J + L',                   zone:'Relationships',  color:'#C0D4FF'},
-  N:  {name:'Suitable Niche / Profession',  formula:'K + L',                   zone:'Money Channel',  color:'#E060B0'},
-  R:  {name:'Relationship Gateway Code',    formula:'M + L',                   zone:'Relationships',  color:'#D4AF6E'},
-  R1: {name:'Relationship Dynamics',        formula:'R + M',                   zone:'Relationships',  color:'#D4AF6E'},
-  R2: {name:'Profession / Financial Success',formula:'R + L',                zone:'Money Channel',  color:'#5CDEC8'},
+  L:  {name:'Central Balance Point — Money & Relationship Gateway', formula:'K + J', zone:'Money & Love', color:'#FFD97D'},
+  M:  {name:'Ideal Partner / Relationship Gateway', formula:'J + L', zone:'Relationships', color:'#C0D4FF'},
+  N:  {name:'Money Gateway Code / Profession', formula:'K + L', zone:'Money Channel', color:'#E060B0'},
+  R:  {name:'Central Balance Point — Money & Relationship Gateway', formula:'K + J', zone:'Money & Love', color:'#FFD97D'},
+  R1: {name:'Ideal Partner / Relationship Gateway', formula:'J + L', zone:'Relationships', color:'#C0D4FF'},
+  R2: {name:'Money Gateway Code / Profession', formula:'K + L', zone:'Money Channel', color:'#E060B0'},
 
   // Emotional Feelings (Chapter 3.7)
   O:  {name:'Material Emotional Closeness', formula:'A2 + E',                  zone:'Heart & Feelings',color:'#E060B0'},
@@ -221,9 +221,41 @@ const POSITIONS = {
 })();
 
 // ═══════════════════════════════════════════════════════════════════
-// CALCULATION ENGINE
+// COMPATIBILITY POSITION METADATA (Couple Position Titles)
+// ═══════════════════════════════════════════════════════════════════
+const COMPAT_POSITIONS = {
+  A:  {name:'Partner 1 Portrait / Core Entry', formula:'Day 1', zone:'Core'},
+  B:  {name:'Union Core / Spiritual Essence', formula:'Month 1 + Month 2', zone:'Union Talent'},
+  C:  {name:'Joint Material Gateway', formula:'Year 1 + Year 2', zone:'Shared Finance'},
+  D:  {name:'Joint Karmic Tail', formula:'A + B + C', zone:'Relationship Karma'},
+  E:  {name:'The Centre (Couple Soul Comfort Zone)', formula:'A + B + C + D', zone:'Core Center'},
+  F:  {name:"Paternal Lineage Harmony", formula:'A + B', zone:'Lineage'},
+  G:  {name:"Maternal Lineage Harmony", formula:'B + C', zone:'Lineage'},
+  H:  {name:"Ancestral Karmic Balance", formula:'C + D', zone:'Lineage'},
+  I:  {name:"Ancestral Spiritual Flow", formula:'D + A', zone:'Lineage'},
+  J:  {name:'Relationship Karma Entry', formula:'D + E', zone:'Relationships'},
+  K:  {name:'Shared Wealth Channel Entry', formula:'C + E', zone:'Money Channel'},
+  L:  {name:'Central Relationship & Financial Balance', formula:'K + J', zone:'Money & Love'},
+  M:  {name:'Meeting & Relationship Dynamic', formula:'J + L', zone:'Relationships'},
+  N:  {name:'Joint Profession & Financial Synergy', formula:'K + L', zone:'Money Channel'},
+  O:  {name:'Material Closeness of the Pair', formula:'A2 + E', zone:'Heart & Feelings'},
+  P:  {name:'Spiritual Closeness of the Pair', formula:'B2 + E', zone:'Heart & Feelings'},
+  OP: {name:'Emotional Synthesis of the Pair', formula:'O + P', zone:'Heart & Feelings'},
+  U1: {name:'Purpose of the Pair — Higher Potential 1', formula:'A + B', zone:'Pair Purpose'},
+  U2: {name:'Purpose of the Pair — Higher Potential 2', formula:'C + D', zone:'Pair Purpose'},
+  U3: {name:'Purpose of the Pair — Combined Synthesis', formula:'U1 + U2', zone:'Pair Purpose'},
+};
 
+// Internal Feature Flag for Unpaid New Features (NEW-1B, NEW-2, NEW-4A, NEW-4B)
+// Set to true once client approves quotation and payment is received.
+const ENABLE_UNPAID_NEW_FEATURES = false;
 
+function getPositionMeta(posKey) {
+  if (ENABLE_UNPAID_NEW_FEATURES && typeof readingMode !== 'undefined' && readingMode === 'compat') {
+    return COMPAT_POSITIONS[posKey] || POSITIONS[posKey] || { name: posKey, formula: '', zone: '' };
+  }
+  return POSITIONS[posKey] || { name: posKey, formula: '', zone: '' };
+}
 
 const MATRIX_TRIPLETS = [
   { key: 'M-N-D', label: 'Karmic Tail', nodes: ['M', 'N', 'D'] },

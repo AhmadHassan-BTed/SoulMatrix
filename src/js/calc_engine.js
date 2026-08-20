@@ -40,9 +40,9 @@ function calc(day, mon, yr) {
     ['Sahasrara','Crown',A,B],
     ['Ajna','Third Eye',A2,B2],
     ['Vishuddha','Throat',A1,B1],
-    ['Anahata','Heart',O,K],
-    ['Manipura','Solar Plexus',E,E],
-    ['Svadhisthana','Sacral',K,J],
+    ['Anahata','Heart',E,E],
+    ['Manipura','Solar Plexus',K,J],
+    ['Svadhisthana','Sacral',C1,D1],
     ['Muladhara','Root',C,D]
   ];
   const chakras = ckDef.map(([name,zone,ph,en]) => ({name,zone,physical:ph,energy:en,emotional:red(ph+en)}));
@@ -217,6 +217,8 @@ function calcCompatibility(d1, m1, y1, d2, m2, y2) {
   });
   
   const A = v_comb.A, B = v_comb.B, C = v_comb.C, D = v_comb.D, E = v_comb.E;
+  const A2 = v_comb.A2, B2 = v_comb.B2, A1 = v_comb.A1, B1 = v_comb.B1;
+  const C1 = v_comb.C1, D1 = v_comb.D1;
   const F = v_comb.F, G = v_comb.G, H = v_comb.H, I = v_comb.I;
   const J = v_comb.J, K = v_comb.K, L = v_comb.L, M = v_comb.M;
   const O = v_comb.O, P = v_comb.P;
@@ -232,9 +234,9 @@ function calcCompatibility(d1, m1, y1, d2, m2, y2) {
     ['Sahasrara','Crown',A,B],
     ['Ajna','Third Eye',A2,B2],
     ['Vishuddha','Throat',A1,B1],
-    ['Anahata','Heart',O,K],
-    ['Manipura','Solar Plexus',E,E],
-    ['Svadhisthana','Sacral',K,J],
+    ['Anahata','Heart',E,E],
+    ['Manipura','Solar Plexus',K,J],
+    ['Svadhisthana','Sacral',C1,D1],
     ['Muladhara','Root',C,D]
   ];
   const chakras = ckDef.map(([name,zone,ph,en]) => ({name,zone,physical:ph,energy:en,emotional:red(ph+en)}));
