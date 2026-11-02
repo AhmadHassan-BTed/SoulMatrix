@@ -736,7 +736,7 @@ document.getElementById('nav-forecast-btn').addEventListener('click', () => {
 // ═══════════════════════════════════════════════════════════════════
 // EXPORT
 // ═══════════════════════════════════════════════════════════════════
-document.getElementById('export-btn').addEventListener('click', () => window.print());
+// Export handled via exportClientPDF() in db_sync.js
 
 // ═══════════════════════════════════════════════════════════════════
 // MODULE NAV (top bar)
